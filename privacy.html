@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drive Publisher - Privacy</title>
+  <link rel="stylesheet" href="style.css"><script src="config.js"></script>
+</head>
+<body>
+  <nav><a href="index.html">Home</a><a href="terms.html">Termini / Terms</a></nav>
+  <h1>Informativa privacy</h1>
+  <p>Drive Publisher e' uno strumento personale usato solo dal suo proprietario per pubblicare i propri video
+     sui propri account TikTok e Instagram.</p>
+  <h2>Dati trattati</h2>
+  <ul>
+    <li>Video, titoli e descrizioni scelti dal proprietario nella sua cartella Google Drive.</li>
+    <li>Token di accesso a TikTok e Instagram, conservati cifrati nel foglio Google del proprietario.</li>
+    <li>Statistiche pubbliche dei post (visualizzazioni, mi piace, commenti, condivisioni) per scegliere gli orari migliori.</li>
+  </ul>
+  <h2>Cosa non facciamo</h2>
+  <p>Nessun dato di altri utenti viene raccolto. Nessun dato viene venduto, ceduto o usato per pubblicita'.</p>
+  <h2>Conservazione e cancellazione</h2>
+  <p>I dati restano negli account Google e GitHub del proprietario. Revocando l'accesso dalle impostazioni di
+     TikTok o Instagram, o cancellando il foglio, i token smettono di funzionare.</p>
+  <h2>Contatti</h2>
+  <p>Email: <span class="contact"></span></p>
+
+  <h1 lang="en">Privacy policy</h1>
+  <p lang="en">Drive Publisher is a personal tool used only by its owner to publish the owner's own videos to the
+     owner's own TikTok and Instagram accounts. It processes the owner's videos and captions from Google Drive,
+     access tokens (stored encrypted in the owner's Google Sheet) and public post statistics. No data from other
+     users is collected; no data is sold, shared or used for advertising. Revoking access in TikTok or Instagram
+     settings stops all access. Contact: <span class="contact"></span></p>
+  <script>
+    document.querySelectorAll('.contact').forEach(function (e) { e.textContent = (window.DP_CONFIG || {}).contactEmail || '-'; });
+  </script>
+</body>
+</html>

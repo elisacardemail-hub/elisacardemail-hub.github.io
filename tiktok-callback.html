@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Drive Publisher - TikTok</title>
+  <link rel="stylesheet" href="style.css"><script src="config.js"></script>
+</head>
+<body>
+  <h1>Collegamento TikTok</h1>
+  <div id="ok" class="box" hidden>
+    <p>TikTok ha risposto. Copia questo codice (vale <b>pochi minuti</b>):</p>
+    <code class="big" id="code"></code>
+    <button id="copy">Copia il codice</button>
+    <a class="button" id="wf" target="_blank" rel="noopener">Apri "Collega TikTok" su GitHub</a>
+    <p class="muted">Su GitHub: <b>Run workflow</b> &gt; incolla il codice &gt; <b>Run workflow</b>.
+       Dopo un minuto il giro deve risultare verde.</p>
+  </div>
+  <p id="err" class="err" hidden></p>
+  <script>
+    (function () {
+      var p = new URLSearchParams(location.search);
+      // il codice non resta nella barra degli indirizzi ne' nella cronologia
+      history.replaceState(null, '', location.pathname);
+      var err = document.getElementById('err');
+      if (p.get('error')) { err.hidden = false; err.textContent = 'TikTok ha rifiutato: ' + p.get('error') + '. Riprova dalla pagina iniziale.'; return; }
+      var expected = sessionStorage.getItem('dp_state');
+      sessionStorage.removeItem('dp_state');
+      if (!p.get('code') || !expected || p.get('state') !== expected) {
+        err.hidden = false; err.textContent = 'Risposta non valida o scaduta: riparti da "Accedi con TikTok".'; return;
+      }
+      document.getElementById('code').textContent = p.get('code');
+      document.getElementById('ok').hidden = false;
+      document.getElementById('copy').onclick = function () {
+        navigator.clipboard.writeText(p.get('code')).then(function () { document.getElementById('copy').textContent = 'Copiato'; });
+      };
+      var repo = (window.DP_CONFIG || {}).repo;
+      var wf = document.getElementById('wf');
+      if (repo) wf.href = 'https://github.com/' + repo + '/actions/workflows/tiktok-auth.yml'; else wf.hidden = true;
+    })();
+  </script>
+</body>
+</html>
