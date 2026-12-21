@@ -2,6 +2,6 @@
 window.DP_CONFIG = {
   appName: "Drive Publisher",
   contactEmail: "dmiforcreation@gmail.com",   // email per privacy e termini (obbligatoria per la revisione TikTok)
-  tiktokClientKey: "",         // TikTok for Developers > la tua app > Client key
+  tiktokClientKey: "sbawmikzkv3p8n2iv3",         // TikTok for Developers > la tua app > Client key
   repo: "elisacardemail-hub/drive-publisher"   // repository privato GitHub
 };
